@@ -315,8 +315,8 @@ where the size of p becomes 381-bit length.
 For the finite field GF(p), the towers of extension field GF(p^2), GF(p^6) and GF(p^12) are defined by indeterminates u, v, and w as follows:
 
 ~~~~~~~~~~
-GF(p^2) = GF(p)[u] / (u^2 + 1)
-GF(p^6) = GF(p^2)[v] / (v^3 - u - 1)
+GF(p^2)  = GF(p)[u]   / (u^2 + 1)
+GF(p^6)  = GF(p^2)[v] / (v^3 - (u + 1))
 GF(p^12) = GF(p^6)[w] / (w^2 - v).
 ~~~~~~~~~~
 
@@ -391,8 +391,8 @@ for the definition in {{BNdef}}.
 For the finite field GF(p), the towers of extension field GF(p^2), GF(p^6) and GF(p^12) are defined by indeterminates u, v, and w as follows:
 
 ~~~~~~~~~~
-GF(p^2) = GF(p)[u] / (u^2 + 1)
-GF(p^6) = GF(p^2)[v] / (v^3 - u - 2)
+GF(p^2)  = GF(p)[u]   / (u^2 + 1)
+GF(p^6)  = GF(p^2)[v] / (v^3 - (u + 2))
 GF(p^12) = GF(p^6)[w] / (w^2 - v).
 ~~~~~~~~~~
 
@@ -467,11 +467,11 @@ In this case, the size of p becomes 581-bit.
 For the finite field GF(p), the towers of extension field GF(p^2), GF(p^4), GF(p^8), GF(p^24) and GF(p^48) are defined by indeterminates u, v, w, z, and s as follows:
 
 ~~~~~~~~~~
-GF(p^2) = GF(p)[u] / (u^2 + 1)
-GF(p^4) = GF(p^2)[v] / (v^2 + u + 1)
-GF(p^8) = GF(p^4)[w] / (w^2 + v)
-GF(p^24) = GF(p^8)[z] / (z^3 + w)
-GF(p^48)= GF(p^24)[s] / (s^2 + z).
+GF(p^2)  = GF(p)[u]    / (u^2 + 1)
+GF(p^4)  = GF(p^2)[v]  / (v^2 + (u + 1))
+GF(p^8)  = GF(p^4)[w]  / (w^2 + v)
+GF(p^24) = GF(p^8)[z]  / (z^3 + w)
+GF(p^48) = GF(p^24)[s] / (s^2 + z).
 ~~~~~~~~~~
 
 The elliptic curve E and its twist E' are represented by E: y^2 = x^3 + 1 and E': y^2 = x^3 - 1 / w. BLS48_581 is categorized as D-type.
