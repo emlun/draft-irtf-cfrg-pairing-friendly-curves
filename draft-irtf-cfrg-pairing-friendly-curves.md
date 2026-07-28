@@ -346,8 +346,13 @@ We have to note that the security level of this pairing is expected to be 126 ra
 
 Parameters of BLS12_381 are given as follows.
 
-- G_1 is the largest prime-order subgroup of E(GF(p)) - BP = (x,y) : a 'base point', i.e., a generator of G_1
-- G_2 is an r-order subgroup of E'(GF(p^2)) - BP' = (x',y') : a 'base point', i.e., a generator of G_2 (encoded with {{I-D.ietf-lwig-curve-representations}}) - x' = x'_0 + x'_1 * u (x'_0, x'_1 in GF(p)) - y' = y'_0 + y'_1 * u (y'_0, y'_1 in GF(p)) - h' : the cofactor #E'(GF(p^2))/r
+- G_1 is the largest prime-order subgroup of E(GF(p))
+- BP = (x,y) : a 'base point', i.e., a generator of G_1
+- G_2 is an r-order subgroup of E'(GF(p^2))
+- BP' = (x',y') : a 'base point', i.e., a generator of G_2 (encoded with {{I-D.ietf-lwig-curve-representations}})
+- x' = x'_0 + x'_1 * u (x'_0, x'_1 in GF(p))
+- y' = y'_0 + y'_1 * u (y'_0, y'_1 in GF(p))
+- h' : the cofactor #E'(GF(p^2))/r
 
 p:
 :   0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab
@@ -430,8 +435,13 @@ We note also that CP8_544 is about 20% faster that BN462 {{GMT19}}, has 131-bit 
 
 We give the following parameters for BN462.
 
-- G_1 is the largest prime-order subgroup of E(GF(p)) - BP = (x,y) : a 'base point', i.e., a generator of G_1
-- G_2 is an r-order subgroup of E'(GF(p^2)) - BP' = (x',y') : a 'base point', i.e., a generator of G_2 (encoded with {{I-D.ietf-lwig-curve-representations}}) - x' = x'_0 + x'_1 * u (x'_0, x'_1 in GF(p)) - y' = y'_0 + y'_1 * u (y'_0, y'_1 in GF(p)) - h' : the cofactor #E'(GF(p^2))/r
+- G_1 is the largest prime-order subgroup of E(GF(p))
+- BP = (x,y) : a 'base point', i.e., a generator of G_1
+- G_2 is an r-order subgroup of E'(GF(p^2))
+- BP' = (x',y') : a 'base point', i.e., a generator of G_2 (encoded with {{I-D.ietf-lwig-curve-representations}})
+- x' = x'_0 + x'_1 * u (x'_0, x'_1 in GF(p))
+- y' = y'_0 + y'_1 * u (y'_0, y'_1 in GF(p))
+- h' : the cofactor #E'(GF(p^2))/r
 
 p:
 :   0x240480360120023ffffffffff6ff0cf6b7d9bfca0000000000d812908f41c8020ffffffffff6ff66fc6ff687f640000000002401b00840138013
@@ -510,8 +520,13 @@ where xi = u * s in GF(p^48) satisfies xi^6 = -w (the twist coefficient), per th
 
 We then give the parameters for BLS48_581 as follows.
 
-- G_1 is the largest prime-order subgroup of E(GF(p)) - BP = (x,y) : a 'base point', i.e., a generator of G_1
-- G_2 is an r-order subgroup of E'(GF(p^8)) - BP' = (x',y') : a 'base point', i.e., a generator of G_2 (encoded with {{I-D.ietf-lwig-curve-representations}}) - x' = x'_0 + x'_1 * u + x'_2 * v + x'_3 * u * v + x'_4 * w + x'_5 * u * w + x'_6 * v * w + x'_7 * u * v * w (x'_0, ..., x'_7 in GF(p)) - y' = y'_0 + y'_1 * u + y'_2 * v + y'_3 * u * v + y'_4 * w + y'_5 * u * w + y'_6 * v * w + y'_7 * u * v * w (y'_0, ..., y'_7 in GF(p)) - h' : the cofactor #E'(GF(p^8))/r
+- G_1 is the largest prime-order subgroup of E(GF(p))
+- BP = (x,y) : a 'base point', i.e., a generator of G_1
+- G_2 is an r-order subgroup of E'(GF(p^8))
+- BP' = (x',y') : a 'base point', i.e., a generator of G_2 (encoded with {{I-D.ietf-lwig-curve-representations}})
+- x' = x'_0 + x'_1 * u + x'_2 * v + x'_3 * u * v + x'_4 * w + x'_5 * u * w + x'_6 * v * w + x'_7 * u * v * w (x'_0, ..., x'_7 in GF(p))
+- y' = y'_0 + y'_1 * u + y'_2 * v + y'_3 * u * v + y'_4 * w + y'_5 * u * w + y'_6 * v * w + y'_7 * u * v * w (y'_0, ..., y'_7 in GF(p))
+- h' : the cofactor #E'(GF(p^8))/r
 
 p:
 :   0x1280f73ff3476f313824e31d47012a0056e84f8d122131bb3be6c0f1f3975444a48ae43af6e082acd9cd30394f4736daf68367a5513170ee0a578fdf721a4a48ac3edc154e6565912b
@@ -648,22 +663,30 @@ The deserialization procedure is defined as follows for a string s_string, for a
    - Let C_bit equal the most significant bit of m_byte,
    - Let I_bit equal the second most significant bit of m_byte, and
    - Let S_bit equal the third most significant bit of m_byte.
+
 2. If C_bit is 1:
+
    - If s_string has length n bytes, the output point is on the curve E.
    - If s_string has length m*n bytes, the output point is on the curve E'.
    - If s_string has any other length, output INVALID and stop decoding.
 
    If C_bit is 0:
+
    - If s_string has length 2n bytes, the output point is on E.
    - If s_string has length 2*m*n bytes, the output point is on E'.
    - If s_string has any other length, output INVALID and stop decoding.
+
 3. Let s_string[0] = s_string[0] AND 0x1F, where AND is computed bitwise. In other words, set the three most significant bits of s_string[0] to 0.
+
 4. If I_bit is 1:
+
    - If s_string is not the all zeros string, output INVALID and stop decoding.
    - Otherwise (i.e., if s_string is the all zeros string), output the point at infinity on the curve that was determined in step 2 and stop decoding.
 
    Otherwise, I_bit must be 0. Continue decoding.
+
 5. If C_bit is 0:
+
    - Let x_string be the first half of s_string.
    - Let y_string be the last half of s_string.
    - Let x = OS2IP(x_string).
@@ -672,16 +695,21 @@ The deserialization procedure is defined as follows for a string s_string, for a
    - Otherwise, output the point P = (x, y) and stop decoding.
 
    Otherwise, C_bit must be 1. Continue decoding.
+
 6. Let x = OS2IP(s_string).
+
 7. If the curve that was determined in step 2 is E:
+
    - Let y2 = the right-hand side of the curve equation for E (given in {{secure_params}} for the curve in question), evaluated at x, in GF(p).
    - If y2 is not square in GF(p), output INVALID and stop decoding.
    - Otherwise, let y = sqrt(y2) in GF(p) and let Y_bit = sign_GF_p(y).
 
    Otherwise, (i.e., when the curve that was determined in step 2 is E'):
+
    - Let y2 = the right-hand side of the curve equation for E' (given in {{secure_params}} for the curve in question), evaluated at x, in GF(p^m).
    - If y2 is not square in GF(p^m), output INVALID and stop decoding.
    - Otherwise, let y = sqrt(y2) in GF(p^m) and let Y_bit = sign_GF_p^m(y).
+
 8. If S_bit equals Y_bit, output P = (x, y) and stop decoding. Otherwise, output P = (x, -y) and stop decoding.
 
 ## Scalar Serialization  {#scalar-serialization}
